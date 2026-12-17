@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user-layout}">
+<head>
+    <title>Không có quyền truy cập</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="the the-hep">
+        <h1>403 - Không có quyền truy cập</h1>
+        <p class="muted">Trang này chỉ dành cho quản trị viên.</p>
+        <a class="nut" th:href="@{/}">Về trang chủ</a>
+    </div>
+</section>
+</body>
+</html>

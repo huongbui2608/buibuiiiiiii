@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user-layout}">
+<head>
+    <title>Trang chủ</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="hero">
+        <h1>Website quản lý quỹ lớp</h1>
+        <p>Thành viên khai báo các khoản đóng quỹ, khoản chi kèm hình minh chứng (biên lai chuyển tiền, hóa đơn).
+            Admin kiểm tra và duyệt từng nhiệm vụ để quỹ lớp luôn minh bạch.</p>
+        <div class="nhom-nut" th:if="${nguoiDung == null}">
+            <a class="nut" th:href="@{/dang-nhap}">Đăng nhập</a>
+            <a class="nut nut-phu" th:href="@{/dang-ky}">Đăng ký thành viên</a>
+        </div>
+        <div class="nhom-nut" th:if="${nguoiDung != null}">
+            <a class="nut" th:href="@{${nguoiDung.admin} ? '/admin/dashboard' : '/user/dashboard'}">Vào trang quản lý</a>
+        </div>
+    </div>
+
+    <div class="luoi-3">
+        <div class="the">
+            <h3>1. Khai báo nhiệm vụ</h3>
+            <p class="muted">Ví dụ: "Đóng quỹ lớp tháng 1 năm 2026", tải lên biên lai chuyển tiền làm minh chứng.</p>
+        </div>
+        <div class="the">
+            <h3>2. Admin duyệt</h3>
+            <p class="muted">Admin xem minh chứng, duyệt hoặc từ chối có ghi rõ lý do.</p>
+        </div>
+        <div class="the">
+            <h3>3. Theo dõi thống kê</h3>
+            <p class="muted">Dashboard thống kê tổng thu, tổng chi, số dư, lọc theo khoảng ngày.</p>
+        </div>
+    </div>
+</section>
+</body>
+</html>

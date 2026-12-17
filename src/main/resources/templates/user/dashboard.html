@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user-layout}">
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="tieu-de-trang">
+        <div>
+            <h1>Dashboard</h1>
+            <p class="muted" th:text="|Xin chào ${nguoiDung.hoTen}! Đây là các nhiệm vụ quỹ lớp bạn đã khai báo.|"></p>
+        </div>
+        <a class="nut" th:href="@{/user/nhiem-vu/moi}">+ Khai báo nhiệm vụ</a>
+    </div>
+
+    <form th:replace="~{fragments/thong-ke :: bo-loc('/user/dashboard')}"></form>
+
+    <div th:replace="~{fragments/thong-ke :: the-so-lieu(${thongKe})}"></div>
+
+    <div th:replace="~{fragments/thong-ke :: bang-thong-ke(${thongKe})}"></div>
+
+    <div class="the">
+        <h2>Danh sách nhiệm vụ</h2>
+        <table class="bang">
+            <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Nhiệm vụ</th>
+                <th>Category</th>
+                <th>Ngày thực hiện</th>
+                <th class="so">Số tiền</th>
+                <th>Minh chứng</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${thongKe.dsNhiemVu}">
+                <td th:text="${p.maProject}">NV00001</td>
+                <td>
+                    <span th:text="${p.tenProject}">Đóng quỹ</span>
+                    <div class="ly-do" th:if="${p.lyDoTuChoi != null}" th:text="'Lý do từ chối: ' + ${p.lyDoTuChoi}"></div>
+                </td>
+                <td th:text="${p.category.tenCategory}">Đóng quỹ lớp hàng tháng</td>
+                <td th:text="${#temporals.format(p.ngayThucHien, 'dd/MM/yyyy')}">05/01/2026</td>
+                <td class="so" th:text="${#numbers.formatInteger(p.soTien, 1, 'POINT')} + ' đ'">50.000 đ</td>
+                <td>
+                    <img th:if="${p.duongDanMinhChung != null}" class="anh-nho" th:src="@{${p.duongDanMinhChung}}"
+                         th:alt="'Minh chứng ' + ${p.maProject}">
+                </td>
+                <td><span th:replace="~{fragments/thong-ke :: nhan-trang-thai(${p.trangThai})}"></span></td>
+                <td><a class="nut nut-nho" th:href="@{/user/nhiem-vu/{id}(id=${p.id})}">Chi tiết</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(thongKe.dsNhiemVu)}">
+                <td colspan="8" class="muted">Không có nhiệm vụ nào trong khoảng thời gian này.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

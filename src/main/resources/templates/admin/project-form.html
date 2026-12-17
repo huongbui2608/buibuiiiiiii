@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/admin-layout}">
+<head>
+    <title th:text="${nhiemVu == null} ? 'Thêm nhiệm vụ' : 'Sửa nhiệm vụ'">Thêm nhiệm vụ</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <a class="quay-lai" th:href="${nhiemVu == null} ? @{/admin/projects} : @{/admin/projects/{id}(id=${nhiemVu.id})}">&larr; Quay lại</a>
+    <h1 th:text="${nhiemVu == null} ? 'Thêm nhiệm vụ' : 'Sửa nhiệm vụ ' + ${nhiemVu.maProject}">Thêm nhiệm vụ</h1>
+    <p class="muted" th:if="${nhiemVu == null}">Nhiệm vụ do admin thêm được duyệt ngay.</p>
+
+    <div class="the the-vua">
+        <form method="post" enctype="multipart/form-data" class="form" novalidate th:object="${form}"
+              th:action="${nhiemVu == null} ? @{/admin/projects/moi} : @{/admin/projects/{id}/sua(id=${nhiemVu.id})}">
+            <div class="thong-bao that-bai" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></div>
+
+            <label>Thành viên thực hiện
+                <select th:field="*{nguoiKhaiBaoId}">
+                    <option value="">-- Chọn thành viên --</option>
+                    <option th:each="u : ${dsThanhVien}" th:value="${u.id}"
+                            th:text="|${u.hoTen} (${u.tenDangNhap})|"></option>
+                </select>
+                <span class="loi-truong" th:if="${#fields.hasErrors('nguoiKhaiBaoId')}" th:errors="*{nguoiKhaiBaoId}"></span>
+            </label>
+            <label>Tên nhiệm vụ
+                <input type="text" th:field="*{tenProject}">
+                <span class="loi-truong" th:if="${#fields.hasErrors('tenProject')}" th:errors="*{tenProject}"></span>
+            </label>
+            <label>Category
+                <select th:field="*{categoryId}">
+                    <option value="">-- Chọn category --</option>
+                    <option th:each="c : ${dsCategory}" th:value="${c.id}"
+                            th:text="|${c.tenCategory} (${c.loai.tenHienThi})|"></option>
+                </select>
+                <span class="loi-truong" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></span>
+            </label>
+            <div class="luoi-2-form">
+                <label>Số tiền (VND)
+                    <input type="number" min="1000" step="1000" th:field="*{soTien}">
+                    <span class="loi-truong" th:if="${#fields.hasErrors('soTien')}" th:errors="*{soTien}"></span>
+                </label>
+                <label>Ngày thực hiện
+                    <input type="date" th:field="*{ngayThucHien}">
+                    <span class="loi-truong" th:if="${#fields.hasErrors('ngayThucHien')}" th:errors="*{ngayThucHien}"></span>
+                </label>
+            </div>
+            <label>Mô tả
+                <textarea rows="3" th:field="*{moTa}"></textarea>
+                <span class="loi-truong" th:if="${#fields.hasErrors('moTa')}" th:errors="*{moTa}"></span>
+            </label>
+            <label>Hình minh chứng (.png, .jpg, .jpeg, .gif, .webp, tối đa 5MB)
+                <input type="file" name="hinhMinhChung" accept=".png,.jpg,.jpeg,.gif,.webp,image/*">
+                <span class="muted" th:if="${nhiemVu != null}">Để trống nếu giữ hình hiện tại.</span>
+                <span class="loi-truong" th:if="${#fields.hasErrors('hinhMinhChung')}" th:errors="*{hinhMinhChung}"></span>
+            </label>
+            <img th:if="${nhiemVu != null and nhiemVu.duongDanMinhChung != null}" class="anh-vua"
+                 th:src="@{${nhiemVu.duongDanMinhChung}}" alt="Hình minh chứng hiện tại">
+
+            <button type="submit" class="nut">Lưu</button>
+        </form>
+    </div>
+</section>
+</body>
+</html>

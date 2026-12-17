@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user-layout}">
+<head>
+    <title>Đăng ký</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="the the-hep">
+        <h1>Đăng ký thành viên</h1>
+
+        <form method="post" th:action="@{/dang-ky}" th:object="${form}" class="form" novalidate>
+            <div class="thong-bao that-bai" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></div>
+            <label>Họ tên
+                <input type="text" th:field="*{hoTen}" autofocus>
+                <span class="loi-truong" th:if="${#fields.hasErrors('hoTen')}" th:errors="*{hoTen}"></span>
+            </label>
+            <label>Tên đăng nhập
+                <input type="text" th:field="*{tenDangNhap}" autocomplete="username">
+                <span class="loi-truong" th:if="${#fields.hasErrors('tenDangNhap')}" th:errors="*{tenDangNhap}"></span>
+            </label>
+            <label>Email
+                <input type="email" th:field="*{email}">
+                <span class="loi-truong" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </label>
+            <label>Số điện thoại (không bắt buộc)
+                <input type="text" th:field="*{soDienThoai}">
+                <span class="loi-truong" th:if="${#fields.hasErrors('soDienThoai')}" th:errors="*{soDienThoai}"></span>
+            </label>
+            <label>Mật khẩu
+                <input type="password" th:field="*{matKhau}" autocomplete="new-password">
+                <span class="loi-truong" th:if="${#fields.hasErrors('matKhau')}" th:errors="*{matKhau}"></span>
+            </label>
+            <label>Nhập lại mật khẩu
+                <input type="password" th:field="*{nhapLaiMatKhau}" autocomplete="new-password">
+                <span class="loi-truong" th:if="${#fields.hasErrors('nhapLaiMatKhau')}" th:errors="*{nhapLaiMatKhau}"></span>
+            </label>
+            <button type="submit" class="nut">Đăng ký</button>
+        </form>
+        <p class="muted">Đã có tài khoản? <a th:href="@{/dang-nhap}">Đăng nhập</a></p>
+    </div>
+</section>
+</body>
+</html>

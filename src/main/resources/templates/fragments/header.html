@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ===== Header cho vai trò User (và khách chưa đăng nhập) ===== -->
+<header th:fragment="header-user" class="header">
+    <div class="container header-noi-dung">
+        <a class="logo" th:href="@{${nguoiDung != null} ? '/user/dashboard' : '/'}">Quỹ lớp</a>
+        <nav class="menu">
+            <a th:href="@{${nguoiDung != null} ? '/user/dashboard' : '/'}">Trang Chủ</a>
+            <a th:href="@{/san-pham}">Sản phẩm</a>
+            <a th:if="${nguoiDung != null}" th:href="@{/user/nhiem-vu/moi}">Khai báo nhiệm vụ</a>
+
+            <a th:if="${nguoiDung == null}" th:href="@{/dang-nhap}">Đăng nhập</a>
+            <a th:if="${nguoiDung == null}" th:href="@{/dang-ky}">Đăng ký</a>
+
+            <a th:if="${nguoiDung != null}" th:href="@{/profile}"
+               th:text="'Profile (' + ${nguoiDung.hoTen} + ')'">Profile</a>
+            <form th:if="${nguoiDung != null}" class="form-dang-xuat" method="post" th:action="@{/dang-xuat}">
+                <button type="submit" class="link-dang-xuat">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<!-- ===== Header cho vai trò Admin ===== -->
+<header th:fragment="header-admin" class="header header-admin">
+    <div class="container header-noi-dung">
+        <a class="logo" th:href="@{/admin/dashboard}">Quỹ lớp <span class="nhan-admin">ADMIN</span></a>
+        <nav class="menu">
+            <a th:href="@{/admin/dashboard}">Trang Chủ</a>
+            <a th:href="@{/san-pham}">Sản phẩm</a>
+            <a th:href="@{/admin/projects}">Duyệt nhiệm vụ (Project)</a>
+            <a th:href="@{/admin/categories}">Category</a>
+            <a th:if="${nguoiDung != null}" th:href="@{/profile}"
+               th:text="'Profile (' + ${nguoiDung.hoTen} + ')'">Profile</a>
+            <a th:if="${nguoiDung == null}" th:href="@{/dang-nhap}">Đăng nhập</a>
+            <form th:if="${nguoiDung != null}" class="form-dang-xuat" method="post" th:action="@{/dang-xuat}">
+                <button type="submit" class="link-dang-xuat">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+</body>
+</html>

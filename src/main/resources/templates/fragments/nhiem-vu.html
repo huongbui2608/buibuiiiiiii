@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Câu 4: thông tin chi tiết 01 nhiệm vụ + hình minh chứng (dùng chung cho User và Admin) -->
+<div th:fragment="chi-tiet(nhiemVu)" class="chi-tiet">
+    <section class="the">
+        <h2 th:text="${nhiemVu.tenProject}">Đóng quỹ lớp tháng 1 năm 2026</h2>
+        <dl class="thong-tin">
+            <dt>Mã nhiệm vụ</dt>
+            <dd th:text="${nhiemVu.maProject}">NV00001</dd>
+
+            <dt>Category</dt>
+            <dd th:text="|${nhiemVu.category.tenCategory} (${nhiemVu.category.maCategory})|">Đóng quỹ lớp hàng tháng</dd>
+
+            <dt>Loại</dt>
+            <dd th:text="${nhiemVu.category.loai.tenHienThi}">Khoản thu</dd>
+
+            <dt>Số tiền</dt>
+            <dd class="so-tien" th:text="${#numbers.formatInteger(nhiemVu.soTien, 1, 'POINT')} + ' VND'">50.000 VND</dd>
+
+            <dt>Ngày thực hiện</dt>
+            <dd th:text="${#temporals.format(nhiemVu.ngayThucHien, 'dd/MM/yyyy')}">05/01/2026</dd>
+
+            <dt>Mô tả</dt>
+            <dd th:text="${nhiemVu.moTa != null ? nhiemVu.moTa : '—'}">Mô tả</dd>
+
+            <dt>Người khai báo</dt>
+            <dd th:text="|${nhiemVu.nguoiKhaiBao.hoTen} (${nhiemVu.nguoiKhaiBao.tenDangNhap})|">Nguyễn Văn An</dd>
+
+            <dt>Ngày khai báo</dt>
+            <dd th:text="${#temporals.format(nhiemVu.ngayKhaiBao, 'dd/MM/yyyy HH:mm')}">05/01/2026 20:00</dd>
+
+            <dt>Trạng thái</dt>
+            <dd><span th:replace="~{fragments/thong-ke :: nhan-trang-thai(${nhiemVu.trangThai})}"></span></dd>
+
+            <th:block th:if="${nhiemVu.lyDoTuChoi != null}">
+                <dt>Lý do từ chối</dt>
+                <dd class="ly-do" th:text="${nhiemVu.lyDoTuChoi}">Lý do</dd>
+            </th:block>
+
+            <th:block th:if="${nhiemVu.nguoiDuyet != null}">
+                <dt>Người duyệt</dt>
+                <dd th:text="|${nhiemVu.nguoiDuyet.hoTen} - ${#temporals.format(nhiemVu.ngayDuyet, 'dd/MM/yyyy HH:mm')}|">Admin</dd>
+            </th:block>
+
+            <dt>File minh chứng</dt>
+            <dd>
+                <a th:if="${nhiemVu.duongDanMinhChung != null}" th:href="@{${nhiemVu.duongDanMinhChung}}"
+                   th:text="${nhiemVu.duongDanMinhChung}" target="_blank">/minhchung/abc.png</a>
+                <span th:if="${nhiemVu.duongDanMinhChung == null}">—</span>
+            </dd>
+        </dl>
+    </section>
+
+    <section class="the">
+        <h2>Hình minh chứng</h2>
+        <div th:if="${nhiemVu.duongDanMinhChung != null}">
+            <a th:href="@{${nhiemVu.duongDanMinhChung}}" target="_blank" title="Mở hình kích thước đầy đủ">
+                <img class="hinh-minh-chung" th:src="@{${nhiemVu.duongDanMinhChung}}"
+                     th:alt="'Minh chứng của nhiệm vụ ' + ${nhiemVu.maProject}" src="" alt="Hình minh chứng">
+            </a>
+            <p class="muted">Hình lưu trong thư mục web <code>/minhchung</code>. Bấm vào hình để xem kích thước đầy đủ.</p>
+        </div>
+        <p class="muted khong-co-hinh" th:if="${nhiemVu.duongDanMinhChung == null}">Chưa có hình minh chứng.</p>
+    </section>
+</div>
+
+</body>
+</html>

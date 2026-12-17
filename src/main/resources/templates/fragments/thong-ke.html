@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Bộ lọc theo ngày bắt đầu, ngày kết thúc (Câu 3) -->
+<form th:fragment="bo-loc(url)" class="bo-loc" method="get" th:action="@{${url}}">
+    <label>Từ ngày
+        <input type="date" name="tuNgay" th:value="${tuNgay}">
+    </label>
+    <label>Đến ngày
+        <input type="date" name="denNgay" th:value="${denNgay}">
+    </label>
+    <button type="submit" class="nut">Lọc</button>
+    <a class="nut nut-phu" th:href="@{${url}}">Bỏ lọc</a>
+    <span class="muted" th:if="${tuNgay != null or denNgay != null}"
+          th:text="|Đang lọc: ${tuNgay != null ? #temporals.format(tuNgay, 'dd/MM/yyyy') : '...'} - ${denNgay != null ? #temporals.format(denNgay, 'dd/MM/yyyy') : '...'}|"></span>
+</form>
+
+<!-- Các thẻ số liệu tổng quan -->
+<div th:fragment="the-so-lieu(tk)" class="luoi-the-so">
+    <div class="the-so">
+        <span class="nhan-so">Tổng nhiệm vụ</span>
+        <strong th:text="${tk.tongNhiemVu}">0</strong>
+        <span class="muted" th:text="|Đã duyệt ${tk.tiLeDaDuyet}%|"></span>
+    </div>
+    <div class="the-so canh-bao">
+        <span class="nhan-so">Chờ duyệt</span>
+        <strong th:text="${tk.soChoDuyet}">0</strong>
+        <span class="muted" th:text="${#numbers.formatInteger(tk.tongTienChoDuyet, 1, 'POINT')} + ' đ đang chờ'"></span>
+    </div>
+    <div class="the-so tot">
+        <span class="nhan-so">Đã duyệt</span>
+        <strong th:text="${tk.soDaDuyet}">0</strong>
+    </div>
+    <div class="the-so xau">
+        <span class="nhan-so">Từ chối</span>
+        <strong th:text="${tk.soTuChoi}">0</strong>
+    </div>
+    <div class="the-so tot">
+        <span class="nhan-so">Tổng thu (đã duyệt)</span>
+        <strong th:text="${#numbers.formatInteger(tk.tongThuDaDuyet, 1, 'POINT')} + ' đ'">0 đ</strong>
+    </div>
+    <div class="the-so xau">
+        <span class="nhan-so">Tổng chi (đã duyệt)</span>
+        <strong th:text="${#numbers.formatInteger(tk.tongChiDaDuyet, 1, 'POINT')} + ' đ'">0 đ</strong>
+    </div>
+    <div class="the-so">
+        <span class="nhan-so">Chênh lệch thu - chi</span>
+        <strong th:text="${#numbers.formatInteger(tk.soDu, 1, 'POINT')} + ' đ'">0 đ</strong>
+    </div>
+</div>
+
+<!-- Bảng thống kê theo category và theo tháng -->
+<div th:fragment="bang-thong-ke(tk)" class="luoi-2">
+    <div class="the">
+        <h2>Thống kê theo Category</h2>
+        <table class="bang bang-gon">
+            <thead>
+            <tr><th>Category</th><th>Loại</th><th class="so">Số NV</th><th class="so">Thu duyệt</th><th class="so">Chi duyệt</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="n : ${tk.theoCategory}">
+                <td th:text="${n.ten}"></td>
+                <td th:text="${n.loai}"></td>
+                <td class="so" th:text="${n.soNhiemVu}"></td>
+                <td class="so" th:text="${#numbers.formatInteger(n.tongThu, 1, 'POINT')}"></td>
+                <td class="so" th:text="${#numbers.formatInteger(n.tongChi, 1, 'POINT')}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(tk.theoCategory)}"><td colspan="5" class="muted">Không có dữ liệu.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="the">
+        <h2>Thống kê theo tháng</h2>
+        <table class="bang bang-gon">
+            <thead>
+            <tr><th>Tháng</th><th class="so">Số NV</th><th class="so">Thu duyệt</th><th class="so">Chi duyệt</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="n : ${tk.theoThang}">
+                <td th:text="${n.ten}"></td>
+                <td class="so" th:text="${n.soNhiemVu}"></td>
+                <td class="so" th:text="${#numbers.formatInteger(n.tongThu, 1, 'POINT')}"></td>
+                <td class="so" th:text="${#numbers.formatInteger(n.tongChi, 1, 'POINT')}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(tk.theoThang)}"><td colspan="4" class="muted">Không có dữ liệu.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Nhãn trạng thái duyệt -->
+<span th:fragment="nhan-trang-thai(tt)" class="nhan"
+      th:classappend="${tt.name() == 'DA_DUYET'} ? 'nhan-xong' : (${tt.name() == 'TU_CHOI'} ? 'nhan-loi' : 'nhan-chua')"
+      th:text="${tt.tenHienThi}">Chờ duyệt</span>
+
+</body>
+</html>

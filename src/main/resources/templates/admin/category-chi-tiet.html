@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/admin-layout}">
+<head>
+    <title th:text="'Category ' + ${category.maCategory}">Category</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <a class="quay-lai" th:href="@{/admin/categories}">&larr; Danh sách category</a>
+    <div class="tieu-de-trang">
+        <h1>Chi tiết category</h1>
+        <div class="nhom-nut">
+            <a class="nut nut-phu" th:href="@{/admin/categories/{id}/sua(id=${category.id})}">Sửa</a>
+            <form method="post" th:action="@{/admin/categories/{id}/xoa(id=${category.id})}"
+                  onsubmit="return confirm('Xóa category này?');">
+                <button type="submit" class="nut nut-xoa">Xóa</button>
+            </form>
+        </div>
+    </div>
+    <div class="the the-vua">
+        <dl class="thong-tin">
+            <dt>Mã</dt>
+            <dd th:text="${category.maCategory}">QL-THANG</dd>
+            <dt>Tên</dt>
+            <dd th:text="${category.tenCategory}">Đóng quỹ lớp hàng tháng</dd>
+            <dt>Loại</dt>
+            <dd th:text="${category.loai.tenHienThi}">Khoản thu</dd>
+            <dt>Mô tả</dt>
+            <dd th:text="${category.moTa != null ? category.moTa : '—'}">Mô tả</dd>
+            <dt>Số nhiệm vụ</dt>
+            <dd>
+                <span th:text="${soNhiemVu}">0</span>
+                <span class="muted" th:if="${soNhiemVu > 0}">(không xóa được khi còn nhiệm vụ)</span>
+            </dd>
+        </dl>
+    </div>
+</section>
+</body>
+</html>

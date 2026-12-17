@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="thong-bao" th:remove="tag">
+    <div class="thong-bao thanh-cong" th:if="${thongBao}" th:text="${thongBao}">Thành công</div>
+    <div class="thong-bao that-bai" th:if="${loi}" th:text="${loi}">Lỗi</div>
+</div>
+</body>
+</html>

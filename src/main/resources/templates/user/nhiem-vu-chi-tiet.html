@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user-layout}">
+<head>
+    <title th:text="'Chi tiết nhiệm vụ ' + ${nhiemVu.maProject}">Chi tiết nhiệm vụ</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <a class="quay-lai" th:href="@{/user/dashboard}">&larr; Dashboard</a>
+    <div class="tieu-de-trang">
+        <h1>Chi tiết nhiệm vụ</h1>
+        <div class="nhom-nut" th:if="${nhiemVu.choPhepUserSua}">
+            <a class="nut" th:href="@{/user/nhiem-vu/{id}/sua(id=${nhiemVu.id})}">Sửa</a>
+            <form method="post" th:action="@{/user/nhiem-vu/{id}/xoa(id=${nhiemVu.id})}"
+                  onsubmit="return confirm('Xóa nhiệm vụ này?');">
+                <button type="submit" class="nut nut-xoa">Xóa</button>
+            </form>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/nhiem-vu :: chi-tiet(${nhiemVu})}"></div>
+</section>
+</body>
+</html>

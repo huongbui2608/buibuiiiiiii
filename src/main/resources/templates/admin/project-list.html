@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/admin-layout}">
+<head>
+    <title>Quản lý nhiệm vụ (Project)</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="tieu-de-trang">
+        <h1>Quản lý nhiệm vụ (Project)</h1>
+        <a class="nut" th:href="@{/admin/projects/moi}">+ Thêm nhiệm vụ</a>
+    </div>
+
+    <form class="thanh-tim-kiem" method="get" th:action="@{/admin/projects}">
+        <input type="text" name="tuKhoa" th:value="${tuKhoa}" placeholder="Tìm theo tên hoặc mã nhiệm vụ (VD: NV00001)">
+        <select name="trangThai">
+            <option value="">Tất cả trạng thái</option>
+            <option th:each="t : ${dsTrangThai}" th:value="${t.name()}" th:text="${t.tenHienThi}"
+                    th:selected="${t.name() == trangThai}"></option>
+        </select>
+        <button type="submit" class="nut">Tìm</button>
+        <a class="nut nut-phu" th:href="@{/admin/projects}">Xóa lọc</a>
+    </form>
+
+    <table class="bang">
+        <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Nhiệm vụ</th>
+            <th>Người khai báo</th>
+            <th>Category</th>
+            <th>Ngày</th>
+            <th class="so">Số tiền</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${trangDuLieu.content}">
+            <td th:text="${p.maProject}">NV00001</td>
+            <td th:text="${p.tenProject}">Đóng quỹ</td>
+            <td th:text="${p.nguoiKhaiBao.hoTen}">Nguyễn Văn An</td>
+            <td th:text="${p.category.tenCategory}">Đóng quỹ lớp hàng tháng</td>
+            <td th:text="${#temporals.format(p.ngayThucHien, 'dd/MM/yyyy')}">05/01/2026</td>
+            <td class="so" th:text="${#numbers.formatInteger(p.soTien, 1, 'POINT')} + ' đ'">50.000 đ</td>
+            <td><span th:replace="~{fragments/thong-ke :: nhan-trang-thai(${p.trangThai})}"></span></td>
+            <td>
+                <div class="thao-tac">
+                    <a class="nut nut-nho" th:href="@{/admin/projects/{id}(id=${p.id})}"
+                       th:text="${p.trangThai.name() == 'CHO_DUYET'} ? 'Xem / Duyệt' : 'Xem'">Xem</a>
+                    <a class="nut nut-nho nut-phu" th:href="@{/admin/projects/{id}/sua(id=${p.id})}">Sửa</a>
+                    <form method="post" th:action="@{/admin/projects/{id}/xoa(id=${p.id})}"
+                          onsubmit="return confirm('Xóa nhiệm vụ này?');">
+                        <button type="submit" class="nut nut-nho nut-xoa">Xóa</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        <tr th:if="${trangDuLieu.empty}">
+            <td colspan="8" class="muted">Không tìm thấy nhiệm vụ nào.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <nav th:replace="~{fragments/phan-trang :: phan-trang(${trangDuLieu}, '/admin/projects', ${tuKhoa}, ${trangThai})}"></nav>
+</section>
+</body>
+</html>

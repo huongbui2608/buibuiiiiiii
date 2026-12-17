@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user-layout}">
+<head>
+    <title>Đăng nhập</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="the the-hep">
+        <h1>Đăng nhập</h1>
+        <p class="muted" th:if="${param.yeuCau}">Vui lòng đăng nhập để tiếp tục.</p>
+
+        <form method="post" th:action="@{/dang-nhap}" th:object="${form}" class="form" novalidate>
+            <label>Tên đăng nhập
+                <input type="text" th:field="*{tenDangNhap}" autocomplete="username" autofocus>
+                <span class="loi-truong" th:if="${#fields.hasErrors('tenDangNhap')}" th:errors="*{tenDangNhap}"></span>
+            </label>
+            <label>Mật khẩu
+                <input type="password" th:field="*{matKhau}" autocomplete="current-password">
+                <span class="loi-truong" th:if="${#fields.hasErrors('matKhau')}" th:errors="*{matKhau}"></span>
+            </label>
+            <button type="submit" class="nut">Đăng nhập</button>
+        </form>
+        <p class="muted">Chưa có tài khoản? <a th:href="@{/dang-ky}">Đăng ký</a></p>
+    </div>
+</section>
+</body>
+</html>

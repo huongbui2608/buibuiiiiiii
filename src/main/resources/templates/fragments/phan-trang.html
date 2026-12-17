@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Phân trang dùng chung.
+  trangDuLieu: org.springframework.data.domain.Page; url: đường dẫn danh sách;
+  tuKhoa, trangThai: giữ lại điều kiện tìm kiếm khi chuyển trang.
+-->
+<nav th:fragment="phan-trang(trangDuLieu, url, tuKhoa, trangThai)" class="phan-trang"
+     th:if="${trangDuLieu.totalPages > 0}">
+    <span class="muted"
+          th:text="|Trang ${trangDuLieu.number + 1}/${trangDuLieu.totalPages} - ${trangDuLieu.totalElements} kết quả (10 dòng/trang)|">
+        Trang 1/2
+    </span>
+    <a th:if="${trangDuLieu.hasPrevious()}" class="trang"
+       th:href="@{${url}(tuKhoa=${tuKhoa}, trangThai=${trangThai}, trang=${trangDuLieu.number})}">&laquo; Trước</a>
+    <th:block th:each="i : ${#numbers.sequence(1, trangDuLieu.totalPages)}">
+        <a class="trang" th:classappend="${i == trangDuLieu.number + 1} ? 'trang-hien-tai'"
+           th:href="@{${url}(tuKhoa=${tuKhoa}, trangThai=${trangThai}, trang=${i})}" th:text="${i}">1</a>
+    </th:block>
+    <a th:if="${trangDuLieu.hasNext()}" class="trang"
+       th:href="@{${url}(tuKhoa=${tuKhoa}, trangThai=${trangThai}, trang=${trangDuLieu.number + 2})}">Sau &raquo;</a>
+</nav>
+</body>
+</html>

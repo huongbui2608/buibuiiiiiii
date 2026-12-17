@@ -16,6 +16,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.Locale;
 import java.util.Set;
+import java.util.UUID;
 
 @Service
 public class LuuTruMinhChungServiceImpl_24133026 implements LuuTruMinhChungService_24133026 {
@@ -34,11 +35,10 @@ public class LuuTruMinhChungServiceImpl_24133026 implements LuuTruMinhChungServi
     }
 
     @Override
-    public String luu(Long idNhiemVu, MultipartFile hinh) {
+    public String luu(MultipartFile hinh) {
         if (hinh == null || hinh.isEmpty()) {
             throw new MinhChungKhongHopLeException_24133026("Vui lòng chọn file hình minh chứng.");
         }
-
         String duoiFile = StringUtils.getFilenameExtension(hinh.getOriginalFilename());
         duoiFile = duoiFile == null ? "" : duoiFile.toLowerCase(Locale.ROOT);
         if (!DUOI_FILE_HOP_LE.contains(duoiFile)) {
@@ -48,19 +48,31 @@ public class LuuTruMinhChungServiceImpl_24133026 implements LuuTruMinhChungServi
             throw new MinhChungKhongHopLeException_24133026("Nội dung file không phải là hình ảnh.");
         }
 
-        // Tên file do server tự đặt để tránh trùng tên và tránh đường dẫn lạ (../) từ phía người dùng.
-        String tenFile = "nhiemvu-" + idNhiemVu + "-" + System.currentTimeMillis() + "." + duoiFile;
+        // Tên file do server tự đặt: không trùng và không chứa đường dẫn lạ (../) từ phía người dùng.
+        String tenFile = "mc-" + UUID.randomUUID() + "." + duoiFile;
         Path dich = thuMuc.resolve(tenFile).normalize();
-        if (!dich.getParent().equals(thuMuc)) {
-            throw new MinhChungKhongHopLeException_24133026("Tên file không hợp lệ.");
-        }
-
         try (InputStream in = hinh.getInputStream()) {
             Files.copy(in, dich, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             throw new UncheckedIOException("Không lưu được hình minh chứng", e);
         }
         return tenFile;
+    }
+
+    @Override
+    public void xoa(String tenFile) {
+        if (!StringUtils.hasText(tenFile)) {
+            return;
+        }
+        Path file = thuMuc.resolve(tenFile).normalize();
+        if (!thuMuc.equals(file.getParent())) {
+            return;
+        }
+        try {
+            Files.deleteIfExists(file);
+        } catch (IOException ignored) {
+            // Không xóa được file cũ thì bỏ qua, không ảnh hưởng nghiệp vụ.
+        }
     }
 
     @Override

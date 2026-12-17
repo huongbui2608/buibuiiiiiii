@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/admin-layout}">
+<head>
+    <title th:text="'Duyệt nhiệm vụ ' + ${nhiemVu.maProject}">Duyệt nhiệm vụ</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <a class="quay-lai" th:href="@{/admin/projects}">&larr; Danh sách nhiệm vụ</a>
+    <div class="tieu-de-trang">
+        <h1>Chi tiết nhiệm vụ</h1>
+        <div class="nhom-nut">
+            <a class="nut nut-phu" th:href="@{/admin/projects/{id}/sua(id=${nhiemVu.id})}">Sửa</a>
+            <form method="post" th:action="@{/admin/projects/{id}/xoa(id=${nhiemVu.id})}"
+                  onsubmit="return confirm('Xóa nhiệm vụ này?');">
+                <button type="submit" class="nut nut-xoa">Xóa</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Khối duyệt / từ chối có lý do -->
+    <div class="the khoi-duyet">
+        <h2>Duyệt nhiệm vụ</h2>
+        <p>Trạng thái hiện tại:
+            <span th:replace="~{fragments/thong-ke :: nhan-trang-thai(${nhiemVu.trangThai})}"></span></p>
+        <div class="luoi-2">
+            <form method="post" th:action="@{/admin/projects/{id}/duyet(id=${nhiemVu.id})}"
+                  th:if="${nhiemVu.trangThai.name() != 'DA_DUYET'}">
+                <p class="muted">Minh chứng hợp lệ, khớp với số tiền khai báo.</p>
+                <button type="submit" class="nut nut-duyet">Duyệt</button>
+            </form>
+            <form method="post" class="form" th:action="@{/admin/projects/{id}/tu-choi(id=${nhiemVu.id})}">
+                <label>Lý do từ chối (bắt buộc)
+                    <textarea name="lyDo" rows="3" maxlength="500" required
+                              placeholder="VD: Biên lai không rõ nội dung chuyển khoản"
+                              th:text="${lyDoDaNhap != null ? lyDoDaNhap : (nhiemVu.lyDoTuChoi != null ? nhiemVu.lyDoTuChoi : '')}"></textarea>
+                </label>
+                <button type="submit" class="nut nut-xoa"
+                        th:text="${nhiemVu.trangThai.name() == 'TU_CHOI'} ? 'Cập nhật lý do từ chối' : 'Từ chối'">Từ chối</button>
+            </form>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/nhiem-vu :: chi-tiet(${nhiemVu})}"></div>
+</section>
+</body>
+</html>

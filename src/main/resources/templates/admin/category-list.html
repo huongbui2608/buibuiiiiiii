@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/admin-layout}">
+<head>
+    <title>Quản lý Category</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="tieu-de-trang">
+        <h1>Quản lý Category</h1>
+        <a class="nut" th:href="@{/admin/categories/moi}">+ Thêm category</a>
+    </div>
+
+    <form class="thanh-tim-kiem" method="get" th:action="@{/admin/categories}">
+        <input type="text" name="tuKhoa" th:value="${tuKhoa}" placeholder="Tìm theo tên hoặc mã category">
+        <button type="submit" class="nut">Tìm</button>
+        <a class="nut nut-phu" th:href="@{/admin/categories}">Xóa lọc</a>
+    </form>
+
+    <table class="bang">
+        <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Tên category</th>
+            <th>Loại</th>
+            <th>Mô tả</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${trangDuLieu.content}">
+            <td th:text="${c.maCategory}">QL-THANG</td>
+            <td th:text="${c.tenCategory}">Đóng quỹ lớp hàng tháng</td>
+            <td th:text="${c.loai.tenHienThi}">Khoản thu</td>
+            <td th:text="${c.moTa}">Mô tả</td>
+            <td>
+                <div class="thao-tac">
+                    <a class="nut nut-nho" th:href="@{/admin/categories/{id}(id=${c.id})}">Xem</a>
+                    <a class="nut nut-nho nut-phu" th:href="@{/admin/categories/{id}/sua(id=${c.id})}">Sửa</a>
+                    <form method="post" th:action="@{/admin/categories/{id}/xoa(id=${c.id})}"
+                          onsubmit="return confirm('Xóa category này?');">
+                        <button type="submit" class="nut nut-nho nut-xoa">Xóa</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        <tr th:if="${trangDuLieu.empty}">
+            <td colspan="5" class="muted">Không tìm thấy category nào.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <nav th:replace="~{fragments/phan-trang :: phan-trang(${trangDuLieu}, '/admin/categories', ${tuKhoa}, null)}"></nav>
+</section>
+</body>
+</html>

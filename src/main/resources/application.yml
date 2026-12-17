@@ -1,0 +1,38 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m
+
+spring:
+  application:
+    name: quanlyquy
+  datasource:
+    # Database H2 lưu file trong thư mục ./data (tự tạo khi chạy lần đầu)
+    url: jdbc:h2:file:./data/quanlyquy;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  thymeleaf:
+    cache: false
+
+app:
+  # Thư mục web chứa hình minh chứng, truy cập qua /minhchung/<tên-file> (Câu 4)
+  minhchung:
+    thu-muc: uploads/minhchung
+  # Thông tin hiển thị ở Footer (Câu 1)
+  sinh-vien:
+    ho-ten: "Họ và tên sinh viên"
+    mssv: "24133026"
+  ma-de: "Đề số 4"

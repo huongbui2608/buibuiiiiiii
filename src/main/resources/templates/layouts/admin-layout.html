@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title layout:title-pattern="$CONTENT_TITLE | Admin - Quản lý quỹ lớp">Admin - Quản lý quỹ lớp</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="vai-tro-admin">
+
+<!-- Header vai trò Admin: Trang Chủ, Sản phẩm, Đăng nhập/ profile, đăng xuất + menu quản trị -->
+<header th:replace="~{fragments/header :: header-admin}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/thong-bao :: thong-bao}"></div>
+    <section layout:fragment="content"></section>
+</main>
+
+<!-- Footer: Họ tên, MSSV, Mã đề -->
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

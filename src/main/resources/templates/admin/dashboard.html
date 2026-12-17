@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/admin-layout}">
+<head>
+    <title>Trang chủ Admin</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="tieu-de-trang">
+        <div>
+            <h1>Trang chủ Admin</h1>
+            <p class="muted" th:text="|${soThanhVien} thành viên - ${soChoDuyetToanBo} nhiệm vụ đang chờ duyệt.|"></p>
+        </div>
+        <a class="nut" th:href="@{/admin/projects(trangThai='CHO_DUYET')}">Duyệt nhiệm vụ đang chờ</a>
+    </div>
+
+    <form th:replace="~{fragments/thong-ke :: bo-loc('/admin/dashboard')}"></form>
+
+    <div th:replace="~{fragments/thong-ke :: the-so-lieu(${thongKe})}"></div>
+
+    <div th:replace="~{fragments/thong-ke :: bang-thong-ke(${thongKe})}"></div>
+</section>
+</body>
+</html>

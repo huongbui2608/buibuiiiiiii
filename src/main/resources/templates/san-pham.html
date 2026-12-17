@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{${nguoiDung != null and nguoiDung.admin} ? 'layouts/admin-layout' : 'layouts/user-layout'}">
+<head>
+    <title>Sản phẩm</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <h1>Sản phẩm: các khoản quỹ đã được duyệt</h1>
+    <p class="muted">Danh sách công khai các nhiệm vụ (khoản thu, khoản chi) của quỹ lớp đã được admin duyệt.</p>
+
+    <form class="thanh-tim-kiem" method="get" th:action="@{/san-pham}">
+        <input type="text" name="tuKhoa" th:value="${tuKhoa}" placeholder="Tìm theo tên hoặc mã nhiệm vụ">
+        <button type="submit" class="nut">Tìm</button>
+    </form>
+
+    <table class="bang">
+        <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Nhiệm vụ</th>
+            <th>Category</th>
+            <th>Loại</th>
+            <th>Ngày</th>
+            <th class="so">Số tiền</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${trangDuLieu.content}">
+            <td th:text="${p.maProject}">NV00001</td>
+            <td th:text="${p.tenProject}">Đóng quỹ</td>
+            <td th:text="${p.category.tenCategory}">Đóng quỹ lớp hàng tháng</td>
+            <td th:text="${p.category.loai.tenHienThi}">Khoản thu</td>
+            <td th:text="${#temporals.format(p.ngayThucHien, 'dd/MM/yyyy')}">05/01/2026</td>
+            <td class="so" th:text="${#numbers.formatInteger(p.soTien, 1, 'POINT')} + ' đ'">50.000 đ</td>
+        </tr>
+        <tr th:if="${trangDuLieu.empty}">
+            <td colspan="6" class="muted">Không có dữ liệu.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <nav th:replace="~{fragments/phan-trang :: phan-trang(${trangDuLieu}, '/san-pham', ${tuKhoa}, null)}"></nav>
+</section>
+</body>
+</html>

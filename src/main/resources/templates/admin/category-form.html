@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/admin-layout}">
+<head>
+    <title th:text="${laSua} ? 'Sửa category' : 'Thêm category'">Thêm category</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <a class="quay-lai" th:href="@{/admin/categories}">&larr; Danh sách category</a>
+    <h1 th:text="${laSua} ? 'Sửa category' : 'Thêm category'">Thêm category</h1>
+
+    <div class="the the-vua">
+        <form method="post" class="form" novalidate th:object="${category}"
+              th:action="${laSua} ? @{/admin/categories/{id}/sua(id=${category.id})} : @{/admin/categories/moi}">
+            <div class="thong-bao that-bai" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></div>
+            <label>Mã category
+                <input type="text" th:field="*{maCategory}" placeholder="VD: QL-THANG">
+                <span class="loi-truong" th:if="${#fields.hasErrors('maCategory')}" th:errors="*{maCategory}"></span>
+            </label>
+            <label>Tên category
+                <input type="text" th:field="*{tenCategory}">
+                <span class="loi-truong" th:if="${#fields.hasErrors('tenCategory')}" th:errors="*{tenCategory}"></span>
+            </label>
+            <label>Loại
+                <select th:field="*{loai}">
+                    <option value="">-- Chọn loại --</option>
+                    <option th:each="l : ${dsLoai}" th:value="${l.name()}" th:text="${l.tenHienThi}"></option>
+                </select>
+                <span class="loi-truong" th:if="${#fields.hasErrors('loai')}" th:errors="*{loai}"></span>
+            </label>
+            <label>Mô tả
+                <textarea rows="3" th:field="*{moTa}"></textarea>
+                <span class="loi-truong" th:if="${#fields.hasErrors('moTa')}" th:errors="*{moTa}"></span>
+            </label>
+            <button type="submit" class="nut">Lưu</button>
+        </form>
+    </div>
+</section>
+</body>
+</html>

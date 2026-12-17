@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{${layoutTrang}}">
+<head>
+    <title>Profile</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <h1>Thông tin cá nhân</h1>
+
+    <div class="luoi-2">
+        <div class="the">
+            <dl class="thong-tin">
+                <dt>Tên đăng nhập</dt>
+                <dd th:text="${taiKhoan.tenDangNhap}">an</dd>
+                <dt>Vai trò</dt>
+                <dd th:text="${taiKhoan.vaiTro.tenHienThi}">Thành viên</dd>
+                <dt>Họ tên</dt>
+                <dd th:text="${taiKhoan.hoTen}">Nguyễn Văn An</dd>
+                <dt>Email</dt>
+                <dd th:text="${taiKhoan.email}">an@example.com</dd>
+                <dt>Số điện thoại</dt>
+                <dd th:text="${taiKhoan.soDienThoai != null ? taiKhoan.soDienThoai : '—'}">0911111111</dd>
+                <dt>Ngày tạo</dt>
+                <dd th:text="${#temporals.format(taiKhoan.ngayTao, 'dd/MM/yyyy HH:mm')}">01/01/2026</dd>
+            </dl>
+        </div>
+
+        <div class="the">
+            <h2>Cập nhật thông tin</h2>
+            <form method="post" th:action="@{/profile}" th:object="${form}" class="form" novalidate>
+                <label>Họ tên
+                    <input type="text" th:field="*{hoTen}">
+                    <span class="loi-truong" th:if="${#fields.hasErrors('hoTen')}" th:errors="*{hoTen}"></span>
+                </label>
+                <label>Email
+                    <input type="email" th:field="*{email}">
+                    <span class="loi-truong" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </label>
+                <label>Số điện thoại
+                    <input type="text" th:field="*{soDienThoai}">
+                    <span class="loi-truong" th:if="${#fields.hasErrors('soDienThoai')}" th:errors="*{soDienThoai}"></span>
+                </label>
+                <p class="muted">Đổi mật khẩu (để trống nếu không đổi):</p>
+                <label>Mật khẩu hiện tại
+                    <input type="password" th:field="*{matKhauHienTai}" autocomplete="current-password">
+                    <span class="loi-truong" th:if="${#fields.hasErrors('matKhauHienTai')}" th:errors="*{matKhauHienTai}"></span>
+                </label>
+                <label>Mật khẩu mới
+                    <input type="password" th:field="*{matKhauMoi}" autocomplete="new-password">
+                    <span class="loi-truong" th:if="${#fields.hasErrors('matKhauMoi')}" th:errors="*{matKhauMoi}"></span>
+                </label>
+                <button type="submit" class="nut">Lưu</button>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>
