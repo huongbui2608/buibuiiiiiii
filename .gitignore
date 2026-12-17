@@ -1,0 +1,12 @@
+target/
+data/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+# Hinh minh chung do nguoi dung tai len khi chay thu (giu lai 2 bien lai mau)
+uploads/minhchung/nhiemvu-*

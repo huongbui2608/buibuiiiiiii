@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Có lỗi xảy ra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+    <p class="ten-web">Quản lý quỹ lớp</p>
+    <h1>Có lỗi xảy ra</h1>
+    <p class="muted">Mã lỗi: <span th:text="${status}">500</span>. Nếu bạn vừa tải hình lên, hãy chọn file nhỏ hơn 5MB.</p>
+    <a class="nut" th:href="@{/nhiem-vu}">Về danh sách nhiệm vụ</a>
+</main>
+</body>
+</html>
